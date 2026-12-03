@@ -1,0 +1,761 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Cerevix AI - Analisis MRI Otak">
+
+    <title>Cerevix AI</title>
+
+    <!-- Menghubungkan CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =================================
+         HEADER DAN NAVBAR
+    ================================== -->
+
+    <header class="site-header">
+
+        <div class="container header-content">
+
+            <a href="#beranda" class="brand">
+                <img src="assets/cerevix.jpeg" alt="Cerevix AI Logo" class="brand-logo">
+                <span>CEREVIX <strong>AI</strong></span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="#beranda">Beranda</a>
+                <a href="#analisis">Analisis MRI</a>
+                <a href="#riwayat">Riwayat</a>
+            </nav>
+
+            <span class="system-status">
+                ● FastAPI Connected
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================
+         KONTEN UTAMA
+    ================================== -->
+
+    <main class="container">
+
+        <!-- =================================
+             HALAMAN 1 : BERANDA
+        ================================== -->
+
+        <section id="beranda" class="page-section">
+
+            <div class="home-hero">
+
+                <div class="hero-content">
+
+                    <p class="eyebrow">
+                        TEKNOLOGI AI UNTUK MEDIS
+                    </p>
+
+                    <h1>
+                        Wawasan lebih jelas.
+                        <br>
+                        Keputusan lebih terarah.
+                    </h1>
+
+                    <p class="lead">
+                        Cerevix AI membantu meninjau gambar
+                        MRI otak melalui teknologi kecerdasan
+                        buatan.
+                    </p>
+
+                    <a href="#analisis" class="primary-button">
+                        Mulai Analisis
+                    </a>
+
+                    <p class="small-note">
+                        Prototipe pembelajaran, bukan alat diagnosis medis.
+                    </p>
+
+                </div>
+
+
+                <div class="hero-image-card">
+
+                    <div class="image-placeholder">
+
+                        <span>Pratinjau Gambar MRI</span>
+
+                        <small>
+                            Gambar MRI akan ditampilkan di sini
+                        </small>
+
+                    </div>
+
+                    <div class="image-card-footer">
+
+                        <span>CONTOH GAMBAR MRI</span>
+
+                        <strong>Cerevix AI</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <p class="eyebrow">ALUR PENGGUNAAN</p>
+
+                <h2>
+                    Dari gambar MRI menjadi wawasan.
+                </h2>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">↥</span>
+
+                    <h3>Unggah MRI</h3>
+
+                    <p>
+                        Pilih gambar MRI otak dari perangkat
+                        untuk memulai proses analisis.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">⌁</span>
+
+                    <h3>Tinjau Hasil</h3>
+
+                    <p>
+                        Lihat ringkasan hasil klasifikasi
+                        dan visualisasi MRI.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">▤</span>
+
+                    <h3>Simpan Riwayat</h3>
+
+                    <p>
+                        Buka kembali hasil analisis
+                        yang pernah dilakukan.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             HALAMAN 2 : UPLOAD MRI
+        ================================== -->
+
+        
+        <section id="analisis" class="page-section">
+
+            <h1>Analisis MRI</h1>
+
+            <p class="lead">
+                Unggah dan kelola pemeriksaan gambar MRI otak
+                melalui sistem Cerevix AI.
+            </p>
+
+            <!-- LAYOUT UTAMA -->
+            <div class="new-analysis-layout">
+
+                <!-- KOLOM KIRI: UPLOAD DAN PREVIEW -->
+                <div class="analysis-left-column">
+
+                    <!-- UPLOAD CITRA -->
+                    <div class="upload-panel">
+
+                        <h3>1. Unggah MRI</h3>
+
+                        <div class="upload-dropzone" id="dropzone">
+
+                            <span class="upload-icon">＋</span>
+
+                            <h3>Unggah gambar MRI di sini</h3>
+
+                            <p>
+                                Pilih gambar MRI dari perangkat Anda.
+                            </p>
+
+                            <!-- UPLOAD GAMBAR LAMA -->
+                            <label class="secondary-button" for="mriFile">
+                                Pilih Gambar
+                            </label>
+
+                            <input
+                                type="file"
+                                id="mriFile"
+                                accept="image/png,image/jpeg,image/webp">
+
+                            <small>
+                                JPG, PNG, WEBP
+                            </small>
+
+                        </div>
+
+                         <p id="uploadMessage" class="status-message">
+                            Belum ada gambar yang dipilih.
+                        </p>
+
+                    </div>
+
+
+                    <!-- PREVIEW GAMBAR LAMA -->
+                    <div class="preview-panel">
+
+                        <h3>Preview Gambar</h3>
+
+                        <div
+                            id="previewPlaceholder"
+                            class="preview-placeholder">
+
+                            Belum ada gambar dipilih
+
+                        </div>
+
+                        <img
+                            id="mriPreview"
+                            alt="Preview citra MRI">
+
+                        <p id="fileDetails">
+                            Nama file dan ukuran akan muncul di sini.
+                        </p>
+
+                        <button
+                            id="removeImageButton"
+                            class="text-button"
+                            type="button">
+
+                            Hapus Gambar
+
+                         </button>
+
+                    </div>
+
+            <!-- KOLOM KANAN: DATA PASIEN -->
+            <aside class="analysis-right-column">
+
+                <div class="patient-panel">
+
+                    <h3>2. Data Pasien</h3>
+
+                    <form id="patientForm">
+
+                        <div class="form-group">
+
+                            <label for="patientId">
+                                ID Pasien
+                            </label>
+
+                            <input
+                                type="text"
+                                id="patientId"
+                                name="patientId"
+                                placeholder="[ID PASIEN]"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="patientAge">
+                                Usia
+                            </label>
+
+                            <input
+                                type="number"
+                                id="patientAge"
+                                name="patientAge"
+                                placeholder="[USIA]"
+                                min="1"
+                                max="120"
+                                required>
+
+                        </div>
+
+
+                        <button
+                            id="analyzeButton"
+                            class="primary-button"
+                            type="button"
+                            disabled>
+
+                            Mulai Analisis
+
+                        </button>
+
+                        </form>
+
+                        <p class="small-note">
+                            Pastikan data dan gambar yang dipilih
+                            sudah sesuai sebelum memulai analisis.
+                        </p>
+
+                </div>
+
+        <!-- STUDI TERAKHIR -->
+        <div class="recent-studies-panel">
+
+            <div class="recent-studies-heading">
+
+                <div>
+                    <p class="eyebrow">RIWAYAT PEMERIKSAAN</p>
+                    <h2>Studi Terakhir</h2>
+                </div>
+
+            </div>
+
+            <div class="table-scroll">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID Pasien</th>
+                            <th>Jenis Pemeriksaan</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentStudiesBody">
+
+                        <tr>
+                            <td colspan="4">
+                                Belum ada pemeriksaan tersimpan.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+        <!-- =================================
+             HALAMAN 3 : PROSES ANALISIS
+        ================================== -->
+
+        <section id="proses" class="page-section">
+
+            <div class="processing-panel">
+
+                <p class="eyebrow">
+                    Cerevix AI · PEMROSESAN
+                </p>
+
+                <h1>
+                    AI sedang meninjau gambar MRI Anda
+                </h1>
+
+                <p class="lead">
+                    Mohon tunggu sebentar.
+                    Gambar MRI sedang melalui tahapan analisis.
+                </p>
+
+
+                <div
+                    class="loading-indicator"
+                    aria-hidden="true">
+                </div>
+
+
+                <h3 id="processingStatus">
+                    Mempersiapkan gambar MRI...
+                </h3>
+
+
+                <div class="progress-track">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+
+                <p class="progress-label">
+
+                    <span>Status Pemrosesan</span>
+
+                    <strong id="progressValue">0%</strong>
+
+                </p>
+
+
+                <p class="small-note">
+                    Jangan tutup halaman selama proses berlangsung.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             HALAMAN 4 : HASIL ANALISIS
+        ================================== -->
+
+        <section id="hasil" class="page-section">
+
+            <div class="breadcrumb">
+                Beranda / Analisis MRI / Hasil Analisis
+            </div>
+
+            <p class="eyebrow">
+                RINGKASAN HASIL
+            </p>
+
+            <h1>Hasil Analisis</h1>
+
+            <p class="lead">
+                Berikut ringkasan hasil pemrosesan gambar MRI.
+            </p>
+
+
+            <div class="results-layout">
+
+
+                <!-- Visualisasi MRI -->
+
+                <div class="result-image-panel">
+
+                    <h2>Visualisasi Gambar MRI</h2>
+
+                    <div class="image-comparison">
+
+                        <div>
+
+                            <div
+                                id="originalImagePlaceholder"
+                                class="result-image-placeholder">
+
+                                Gambar MRI Asli
+
+                            </div>
+
+                            <p>Gambar MRI Asli</p>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Hasil Klasifikasi -->
+
+                <aside class="prediction-panel">
+
+                    <span class="result-label">
+                        HASIL ANALISIS
+                    </span>
+
+                    <h2 id="predictedClass">
+                        Belum Ada Prediksi
+                    </h2>
+
+                    <p
+                        id="confidenceValue"
+                        class="confidence-value">
+
+                        —
+
+                    </p>
+
+                    <p>Nilai Confidence</p>
+
+
+                    <!-- Glioma -->
+
+                    <div class="class-score">
+
+                        <div>
+                            <span>Glioma</span>
+                            <strong id="gliomaScore">—</strong>
+                        </div>
+
+                        <div class="score-track">
+                            <span id="gliomaBar"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Meningioma -->
+
+                    <div class="class-score">
+
+                        <div>
+                            <span>Meningioma</span>
+                            <strong id="meningiomaScore">—</strong>
+                        </div>
+
+                        <div class="score-track">
+                            <span id="meningiomaBar"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- No Tumor -->
+
+                    <div class="class-score">
+
+                        <div>
+                            <span>No Tumor</span>
+                            <strong id="noTumorScore">—</strong>
+                        </div>
+
+                        <div class="score-track">
+                            <span id="noTumorBar"></span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Pituitary -->
+
+                    <div class="class-score">
+
+                        <div>
+                            <span>Pituitary</span>
+                            <strong id="pituitaryScore">—</strong>
+                        </div>
+
+                        <div class="score-track">
+                            <span id="pituitaryBar"></span>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <div class="notice">
+
+                Hasil analisis merupakan prediksi dari model
+                kecerdasan buatan berdasarkan gambar MRI yang diunggah.
+                Sistem ini merupakan prototipe pembelajaran dan
+                bukan perangkat diagnosis medis.
+
+            </div>
+
+
+            <div class="result-actions">
+
+                <button
+                    id="saveResultButton"
+                    class="primary-button"
+                    type="button">
+
+                    Simpan ke Riwayat
+
+                </button>
+
+
+                <button
+                    id="downloadReportButton"
+                    class="secondary-button"
+                    type="button">
+
+                    Unduh Ringkasan
+
+                </button>
+
+
+                <a href="#analisis" class="text-button">
+                    Analisis Gambar Lain
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             HALAMAN 5 : RIWAYAT ANALISIS
+        ================================== -->
+
+        <section id="riwayat" class="page-section">
+
+            <p class="eyebrow">AKTIVITAS ANDA</p>
+
+            <h1>Riwayat Analisis</h1>
+
+            <p class="lead">
+                Daftar analisis yang pernah disimpan
+                pada browser ini.
+            </p>
+
+
+            <!-- Statistik -->
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+                    <strong id="totalAnalyses">0</strong>
+                    <span>Total Analisis Tersimpan</span>
+                </article>
+
+                <article class="stat-card">
+                    <strong id="gliomaAnalyses">0</strong>
+                    <span>Label Glioma</span>
+                </article>
+
+                <article class="stat-card">
+                    <strong id="meningiomaAnalyses">0</strong>
+                    <span>Label Meningioma</span>
+                </article>
+
+                <article class="stat-card">
+                    <strong id="noTumorAnalyses">0</strong>
+                    <span>Label No Tumor</span>
+                </article>
+
+                <article class="stat-card">
+                    <strong id="pituitaryAnalyses">0</strong>
+                    <span>Label Pituitary</span>
+                </article>
+
+            </div>
+
+
+
+            <!-- Tabel Riwayat -->
+
+            <div class="history-panel">
+
+                <div class="history-toolbar">
+
+                    <input
+                        type="search"
+                        id="historySearch"
+                        placeholder="Cari nama file...">
+
+
+                    <button
+                        id="clearHistoryButton"
+                        class="secondary-button"
+                        type="button">
+
+                        Hapus Semua
+
+                    </button>
+
+                </div>
+
+
+                <div class="table-scroll">
+
+                    <table class="history-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Nama File</th>
+                                <th>Tanggal</th>
+                                <th>Hasil</th>
+                                <th>Confidence</th>
+                                <th>Aksi</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="historyTableBody">
+
+                            <tr>
+                                <td colspan="5">
+                                    Belum ada riwayat analisis.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <p class="small-note">
+                Riwayat prototipe disimpan secara lokal di browser.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <span>
+                © 2026 Cerevix AI
+                · Prototipe Pembelajaran
+            </span>
+
+            <span>
+                Bukan Perangkat Diagnosis Medis
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Menghubungkan JavaScript -->
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
